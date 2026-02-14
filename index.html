@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 王者荣耀克制链 - 璐璐专属</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #f1c40f;
+            --primary-dark: #d4ac0d;
+            --primary-light: #f9e79f;
+            --danger: #e74c3c;
+            --success: #27ae60;
+            --dark: #1a1a2e;
+            --card-bg: #2d2d44;
+            --text: #ecf0f1;
+            --text-dark: #2c3e50;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d00 50%, #4a4a00 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text);
+        }
+        
+        .container { max-width: 480px; margin: 0 auto; }
+        
+        /* Header - 黄色主题 */
+        .header {
+            text-align: center;
+            padding: 30px 0 20px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            background: linear-gradient(135deg, #f1c40f, #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        
+        .header .love {
+            color: #f1c40f;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        /* Hero Grid */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .hero-btn {
+            background: linear-gradient(135deg, #3d3d00, #4a4a00);
+            border: 2px solid #f1c40f;
+            border-radius: 16px;
+            padding: 16px 8px;
+            color: #f1c40f;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(241, 196, 15, 0.2);
+        }
+        
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(241, 196, 15, 0.4);
+            background: linear-gradient(135deg, #f1c40f, #d4ac0d);
+            color: #1a1a2e;
+        }
+        
+        .hero-btn.active {
+            background: linear-gradient(135deg, #f1c40f, #d4ac0d);
+            color: #1a1a2e;
+        }
+        
+        /* Hero Detail */
+        .hero-detail {
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+        
+        .hero-detail.show { display: block; }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero-card {
+            background: linear-gradient(135deg, #3d3d00, #2d2d00);
+            border: 2px solid #f1c40f;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 10px 40px rgba(241, 196, 15, 0.3);
+        }
+        
+        .hero-name {
+            font-size: 24px;
+            color: #f1c40f;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+        }
+        
+        .section {
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 13px;
+            color: #f9e79f;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        /* 形象化的克制图标 */
+        .counter-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 25px;
+            font-size: 13px;
+            position: relative;
+        }
+        
+        .counter-item.good {
+            background: rgba(39, 174, 96, 0.2);
+            border: 1px solid #27ae60;
+            color: #2ecc71;
+        }
+        
+        .counter-item.good::before {
+            content: '💪';
+        }
+        
+        .counter-item.bad {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+        }
+        
+        .counter-item.bad::before {
+            content: '⚠️';
+        }
+        
+        .counter-item.neutral {
+            background: rgba(241, 196, 15, 0.2);
+            border: 1px solid #f1c40f;
+            color: #f1c40f;
+        }
+        
+        .counter-item.neutral::before {
+            content: '🤔';
+        }
+        
+        /* 连招和技巧 */
+        .tips-box {
+            background: rgba(241, 196, 15, 0.1);
+            border: 1px solid rgba(241, 196, 15, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        
+        .tips-box.combo {
+            border-color: #9b59b6;
+            background: rgba(155, 89, 182, 0.1);
+        }
+        
+        .tips-box p {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        
+        .back-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #f1c40f, #d4ac0d);
+            border: none;
+            color: #1a1a2e;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(241, 196, 15, 0.5);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: #f9e79f;
+            font-size: 12px;
+            margin-top: 30px;
+            padding-bottom: 20px;
+        }
+        
+        .footer span { color: #f1c40f; }
+        
+        /* Quick Tips - 形象化 */
+        .quick-tips {
+            background: linear-gradient(135deg, #3d3d00, #2d2d00);
+            border: 2px solid #f1c40f;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .quick-tips h3 {
+            font-size: 14px;
+            color: #f1c40f;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        
+        .tip-item {
+            background: rgba(241, 196, 15, 0.1);
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 12px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tip-item::before {
+            font-size: 16px;
+        }
+        
+        .tip-item:nth-child(1)::before { content: '🛡️'; }
+        .tip-item:nth-child(2)::before { content: '🏃'; }
+        .tip-item:nth-child(3)::before { content: '🗼'; }
+        .tip-item:nth-child(4)::before { content: '💨'; }
+        .tip-item:nth-child(5)::before { content: '🌲'; }
+        .tip-item:nth-child(6)::before { content: '🚫'; }
+        
+        .tip-item strong { color: #f1c40f; }
+        
+        /* 克制关系可视化 */
+        .vs-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .vs-item {
+            text-align: center;
+        }
+        
+        .vs-icon {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+        
+        .vs-vs {
+            font-size: 24px;
+            color: #f1c40f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎮 王者荣耀克制链</h1>
+            <p class="love">💛 璐璐专属情人节礼物</p>
+        </div>
+        
+        <div class="hero-grid">
+            <button class="hero-btn" onclick="showHero('少司缘')">少司缘</button>
+            <button class="hero-btn" onclick="showHero('朵莉亚')">朵莉亚</button>
+            <button class="hero-btn" onclick="showHero('米莱狄')">米莱狄</button>
+            <button class="hero-btn" onclick="showHero('小乔')">小乔</button>
+            <button class="hero-btn" onclick="showHero('不知火舞')">不知火舞</button>
+        </div>
+        
+        <!-- Quick Tips -->
+        <div class="quick-tips">
+            <h3>⚡ 快速查询（打团前看一眼）</h3>
+            <div class="tips-grid">
+                <div class="tip-item"><strong>玩少司缘</strong> → 紧跟ADC保护</div>
+                <div class="tip-item"><strong>玩朵莉亚</strong> → 保持距离探草</div>
+                <div class="tip-item"><strong>玩米莱狄</strong> → 无脑推塔</div>
+                <div class="tip-item"><strong>玩小乔</strong> → 留2技能自保</div>
+                <div class="tip-item"><strong>玩火舞</strong> → 蹲草阴人</div>
+                <div class="tip-item"><strong>禁英雄</strong> → 选控制的</div>
+            </div>
+        </div>
+        
+        <div id="detail" class="hero-detail">
+            <div class="hero-card">
+                <h2 class="hero-name" id="hero-name"></h2>
+                
+                <!-- 形象化的克制关系 -->
+                <div class="vs-section">
+                    <div class="vs-item">
+                        <div class="vs-icon">✅</div>
+                        <div style="color:#2ecc71;font-size:12px;">克制</div>
+                    </div>
+                    <div class="vs-vs">VS</div>
+                    <div class="vs-item">
+                        <div class="vs-icon">⚠️</div>
+                        <div style="color:#e74c3c;font-size:12px;">被克制</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <p class="section-title">🎯 这些英雄好打（可以自信选）</p>
+                    <div class="tag-container" id="counter-good"></div>
+                </div>
+                
+                <div class="section">
+                    <p class="section-title">⚠️ 这些英雄要小心（遇到他们苟一点）</p>
+                    <div class="tag-container" id="counter-bad"></div>
+                </div>
+                
+                <div class="section">
+                    <p class="section-title">🔥 连招技巧（记住这套秒人）</p>
+                    <div class="tips-box combo">
+                        <p id="combo"></p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <p class="section-title">💡 玩法技巧（新手必看）</p>
+                    <div class="tips-box">
+                        <p id="tips"></p>
+                    </div>
+                </div>
+                
+                <button class="back-btn" onclick="showList()">← 返回列表</button>
+            </div>
+        </div>
+        
+        <p class="footer">Made with <span>♥</span> by LuXZ02</p>
+    </div>
+    
+    <script>
+        const heroes = {
+            '少司缘': {
+                good: [
+                    {name: '后羿', tip: '无位移随便打'},
+                    {name: '鲁班七号', tip: '保护型辅助天敌'},
+                    {name: '伽罗', tip: '前期就能压'}
+                ],
+                bad: [
+                    {name: '兰陵王', tip: '隐身一套秒'},
+                    {name: '阿轲', tip: '爆发太高'},
+                    {name: '不知火舞', tip: '灵活切后排'}
+                ],
+                combo: '2技能链接队友 + 大招回血；1技能晕眩 + 2技能弹射',
+                tips: '保护后排为主，大招给残血队友，2技能控制刺客，紧跟ADC别落单'
+            },
+            '朵莉亚': {
+                good: [
+                    {name: '妲己', tip: '无位移好控'},
+                    {name: '小乔', tip: '一套秒不掉你'},
+                    {name: '安琪拉', tip: '技能前摇大'}
+                ],
+                bad: [
+                    {name: '马可波罗', tip: '真伤+灵活'},
+                    {name: '貂蝉', tip: '无法选中太多'},
+                    {name: '不知火舞', tip: '太灵活'}
+                ],
+                combo: '1技能弹射 + 2技能晕眩；大招刷新技能',
+                tips: '探草用1技能，大招留给关键技能，配合队友打控制链，别浪'
+            },
+            '米莱狄': {
+                good: [
+                    {name: '姜子牙', tip: '无位移推塔快'},
+                    {name: '周瑜', tip: '清不过你'},
+                    {name: '扁鹊', tip: '没位移好抓'}
+                ],
+                bad: [
+                    {name: '上官婉儿', tip: '越塔能力强'},
+                    {name: '不知火舞', tip: '灵活切你'},
+                    {name: '兰陵王', tip: '隐身秒人'}
+                ],
+                combo: '2技能召唤机器人 + 1技能减速；大招砸机器人 + 爆炸',
+                tips: '推塔为主，机器人自动追踪，大招指定防御塔，拆塔拆拆拆！'
+            },
+            '小乔': {
+                good: [
+                    {name: '后羿', tip: '站桩输出好杀'},
+                    {name: '鲁班七号', tip: '没位移'},
+                    {name: '黄忠', tip: '开大不能动'}
+                ],
+                bad: [
+                    {name: '不知火舞', tip: '灵活+爆发'},
+                    {name: '诸葛亮', tip: '位移多'},
+                    {name: '上官婉儿', tip: '无法选中'}
+                ],
+                combo: '2技能击飞 + 1技能扇子 + 大招；213连招',
+                tips: '213起手，大招持续输出，闪现调整位置，后期神'
+            },
+            '不知火舞': {
+                good: [
+                    {name: '后羿', tip: '无位移随便切'},
+                    {name: '鲁班七号', tip: '一套秒'},
+                    {name: '妲己', tip: '比她更暴力'}
+                ],
+                bad: [
+                    {name: '芈月', tip: '无法选中'},
+                    {name: '貂蝉', tip: '真伤+灵活'},
+                    {name: '宫本武藏', tip: '大招锁定'}
+                ],
+                combo: '2技能减速 + 1技能击飞 + 大招；闪现 + 3技能推人',
+                tips: '蹲草阴人，213起手秒脆皮，灵活运用被动翻墙，秒完就跑'
+            }
+        };
+
+        function showHero(name) {
+            document.querySelector('.hero-grid').style.display = 'none';
+            document.querySelector('.quick-tips').style.display = 'none';
+            document.getElementById('detail').classList.add('show');
+            
+            const hero = heroes[name];
+            document.getElementById('hero-name').textContent = '『' + name + '』';
+            
+            document.getElementById('counter-good').innerHTML = hero.good
+                .map(h => `<div class="counter-item good">${h.name}<span style="opacity:0.7;font-size:11px;"> - ${h.tip}</span></div>`).join('');
+            document.getElementById('counter-bad').innerHTML = hero.bad
+                .map(h => `<div class="counter-item bad">${h.name}<span style="opacity:0.7;font-size:11px;"> - ${h.tip}</span></div>`).join('');
+            document.getElementById('combo').textContent = hero.combo;
+            document.getElementById('tips').textContent = hero.tips;
+        }
+
+        function showList() {
+            document.querySelector('.hero-grid').style.display = 'grid';
+            document.querySelector('.quick-tips').style.display = 'block';
+            document.getElementById('detail').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
